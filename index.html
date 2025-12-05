@@ -1,0 +1,405 @@
+import React, { useState } from 'react';
+import { ChevronRight, ChevronLeft, HeartPulse, Users, Cpu, Building, Sun, Mic, UserCheck, Eye, MessageCircle, Grid, ArrowLeft, PenLine } from 'lucide-react';
+
+const MobileMagazineCards = () => {
+  // 状态管理：'dashboard' 显示导航页，'card' 显示具体卡片
+  const [viewMode, setViewMode] = useState<'dashboard' | 'card'>('dashboard');
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  // 莫兰迪色系配置与数据
+  const cards = [
+    {
+      id: 1,
+      tag: "Zone 01",
+      titleCN: "医养康复区",
+      titleEN: "Medical & Nursing",
+      icon: <HeartPulse className="w-6 h-6" />,
+      themeColor: "bg-[#bcaaa4]", 
+      textColor: "text-[#8d6e63]",
+      lightColor: "bg-[#efebe9]",
+      accentColor: "border-[#8d6e63]",
+      illustration: (
+        <div className="relative w-full h-full flex items-center justify-center">
+          <div className="absolute w-32 h-32 bg-[#d7ccc8] rounded-full blur-2xl opacity-60"></div>
+          <div className="absolute w-28 h-28 border border-[#8d6e63]/30 rounded-full animate-spin-slow-reverse"></div>
+          <HeartPulse className="relative z-10 w-16 h-16 text-[#8d6e63] drop-shadow-sm animate-heartbeat" />
+        </div>
+      ),
+      focusPoints: [
+        { 
+          type: "observe", 
+          text: "观察动线：从日间护理到康复厅，路好不好走？是否有无障碍死角？" 
+        },
+        { 
+          type: "ask", 
+          text: "顺口问：这层如果是失能老人住，平时去楼上康复厅方便吗？需要几个护工陪？" 
+        }
+      ]
+    },
+    {
+      id: 2,
+      tag: "Zone 02",
+      titleCN: "代际互动区",
+      titleEN: "Shared Space",
+      icon: <Users className="w-6 h-6" />,
+      themeColor: "bg-[#ffccbc]", 
+      textColor: "text-[#bf360c]",
+      lightColor: "bg-[#fbe9e7]",
+      accentColor: "border-[#bf360c]",
+      illustration: (
+        <div className="relative w-full h-full flex items-center justify-center">
+          <div className="absolute w-full h-full bg-[#ffab91]/20 rotate-45 rounded-3xl blur-xl"></div>
+          <Users className="relative z-10 w-16 h-16 text-[#d84315] drop-shadow-sm animate-bounce-slow" />
+        </div>
+      ),
+      focusPoints: [
+        { 
+          type: "observe", 
+          text: "观察设计：儿童探访区、绘画场地的家具高度是否适应一老一小？" 
+        },
+        { 
+          type: "ask", 
+          text: "顺口问：如果孩子吵闹或者跑跳，会影响这边休息的老人吗？有没有做隔音处理？" 
+        }
+      ]
+    },
+    {
+      id: 3,
+      tag: "Zone 03",
+      titleCN: "智慧运营中心",
+      titleEN: "Smart System",
+      icon: <Cpu className="w-6 h-6" />,
+      themeColor: "bg-[#90a4ae]", 
+      textColor: "text-[#455a64]",
+      lightColor: "bg-[#eceff1]",
+      accentColor: "border-[#455a64]",
+      illustration: (
+        <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
+           <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/circuit-board.png')] opacity-10"></div>
+           <div className="absolute w-24 h-24 bg-[#cfd8dc] rounded-full blur-xl"></div>
+           <Cpu className="relative z-10 w-16 h-16 text-[#546e7a] drop-shadow-sm animate-pulse" />
+        </div>
+      ),
+      focusPoints: [
+        { 
+          type: "observe", 
+          text: "观察设备：试用一下智能床垫或呼叫器，看反应速度和灵敏度。" 
+        },
+        { 
+          type: "ask", 
+          text: "顺口问：这些设备误报率高吗？如果半夜误报了，护工怎么处理？" 
+        }
+      ]
+    },
+    {
+      id: 4,
+      tag: "Zone 04",
+      titleCN: "社区嵌入服务",
+      titleEN: "Community Link",
+      icon: <Building className="w-6 h-6" />,
+      themeColor: "bg-[#a5d6a7]", 
+      textColor: "text-[#2e7d32]",
+      lightColor: "bg-[#e8f5e9]",
+      accentColor: "border-[#2e7d32]",
+      illustration: (
+        <div className="relative w-full h-full flex items-center justify-center">
+           <div className="absolute w-32 h-32 border-2 border-[#a5d6a7] rounded-full animate-spin-slow opacity-50"></div>
+           <Building className="relative z-10 w-16 h-16 text-[#388e3c] drop-shadow-sm" />
+        </div>
+      ),
+      focusPoints: [
+        { 
+          type: "observe", 
+          text: "观察人流：看一楼食堂是不是真的有社区居民（非住养老人的家属）进来吃饭。" 
+        },
+        { 
+          type: "ask", 
+          text: "顺口问：对外开放食堂，食品安全和老人用餐安全怎么隔离？社区的人进出会不会太杂？" 
+        }
+      ]
+    },
+    {
+      id: 5,
+      tag: "Zone 05",
+      titleCN: "日间照护中心",
+      titleEN: "Day Care",
+      icon: <Sun className="w-6 h-6" />,
+      themeColor: "bg-[#fff59d]", 
+      textColor: "text-[#fbc02d]", 
+      lightColor: "bg-[#fffde7]",
+      accentColor: "border-[#fbc02d]",
+      illustration: (
+        <div className="relative w-full h-full flex items-center justify-center">
+           <div className="absolute w-28 h-28 bg-[#fff9c4] rounded-full blur-xl opacity-80"></div>
+           <Sun className="relative z-10 w-16 h-16 text-[#fbc02d] drop-shadow-sm animate-spin-slow" />
+        </div>
+      ),
+      focusPoints: [
+        { 
+          type: "observe", 
+          text: "观察空间：找找有没有给日托老人专门午休的躺椅或房间？" 
+        },
+        { 
+          type: "ask", 
+          text: "顺口问：日托的老人和全托的老人是一起活动吗？费用怎么算？" 
+        }
+      ]
+    },
+    {
+      id: 6,
+      tag: "Talk",
+      titleCN: "深度访谈：运营",
+      titleEN: "Operation Interview",
+      icon: <Mic className="w-6 h-6" />,
+      themeColor: "bg-[#b0bec5]", 
+      textColor: "text-[#455a64]",
+      lightColor: "bg-[#eceff1]",
+      accentColor: "border-[#455a64]",
+      illustration: (
+        <div className="relative w-full h-full flex items-center justify-center">
+           <Mic className="relative z-10 w-16 h-16 text-[#546e7a] drop-shadow-sm" />
+        </div>
+      ),
+      focusPoints: [
+        { 
+          type: "ask", 
+          text: "关于钱：建设资金里政府补贴占多少？现在的收费标准能覆盖运营成本吗？" 
+        },
+        { 
+          type: "ask", 
+          text: "关于人：有志愿者或时间银行机制吗？怎么保证他们能长期来？" 
+        },
+         { 
+          type: "ask", 
+          text: "关于落地：如果我想在县城做个类似的，您建议必须要有的功能是哪几个？" 
+        }
+      ]
+    },
+    {
+      id: 7,
+      tag: "Talk",
+      titleCN: "深度访谈：体验",
+      titleEN: "Experience Interview",
+      icon: <UserCheck className="w-6 h-6" />,
+      themeColor: "bg-[#ce93d8]", 
+      textColor: "text-[#7b1fa2]",
+      lightColor: "bg-[#f3e5f5]",
+      accentColor: "border-[#7b1fa2]",
+      illustration: (
+        <div className="relative w-full h-full flex items-center justify-center">
+           <UserCheck className="relative z-10 w-16 h-16 text-[#8e24aa] drop-shadow-sm" />
+        </div>
+      ),
+      focusPoints: [
+        { 
+          type: "ask", 
+          text: "问护工：现在的助浴椅、扶手好用吗？有没有觉得哪里设计得不顺手？" 
+        },
+        { 
+          type: "ask", 
+          text: "问老人：您最喜欢这里的什么？饭菜合胃口吗？觉得灯够不够亮？" 
+        }
+      ]
+    }
+  ];
+
+  // 导航跳转函数
+  const navigateToCard = (index) => {
+    setCurrentIndex(index);
+    setViewMode('card');
+  };
+
+  const handleBackToDashboard = () => {
+    setViewMode('dashboard');
+  };
+
+  const handleNext = () => {
+    if (isAnimating) return;
+    setIsAnimating(true);
+    setTimeout(() => {
+      setCurrentIndex((prev) => (prev === cards.length - 1 ? 0 : prev + 1));
+      setIsAnimating(false);
+    }, 400);
+  };
+
+  const handlePrev = () => {
+    if (isAnimating) return;
+    setIsAnimating(true);
+    setTimeout(() => {
+      setCurrentIndex((prev) => (prev === 0 ? cards.length - 1 : prev - 1));
+      setIsAnimating(false);
+    }, 400);
+  };
+
+  const current = cards[currentIndex];
+
+  // 视图渲染：导航页 (Dashboard)
+  const renderDashboard = () => (
+    <div className="h-full bg-[#fafafa] flex flex-col relative overflow-hidden">
+      {/* 顶部 Header */}
+      <div className="pt-10 pb-6 px-8 bg-white border-b border-gray-100 shadow-sm z-10">
+        <h1 className="text-2xl font-serif font-bold text-gray-800 tracking-wide mb-1">考察导航</h1>
+        <p className="text-xs text-gray-400 font-bold uppercase tracking-[0.2em]">Observation Dashboard</p>
+      </div>
+      
+      {/* 卡片网格区 */}
+      <div className="flex-1 overflow-y-auto p-6 grid grid-cols-2 gap-4 pb-24 no-scrollbar">
+        {cards.map((card, idx) => (
+          <button 
+            key={idx}
+            onClick={() => navigateToCard(idx)}
+            className={`relative p-4 rounded-3xl flex flex-col items-start justify-between h-40 transition-all duration-300 transform hover:scale-[1.02] active:scale-95 shadow-sm hover:shadow-md border border-gray-100 ${card.lightColor}`}
+          >
+            {/* 装饰背景 */}
+            <div className="absolute top-0 right-0 p-4 opacity-10">
+               {React.cloneElement(card.icon, { className: "w-16 h-16" })}
+            </div>
+
+            {/* 图标 */}
+            <div className={`w-10 h-10 rounded-full flex items-center justify-center bg-white shadow-sm mb-3 ${card.textColor}`}>
+              {card.icon}
+            </div>
+
+            {/* 文字内容 */}
+            <div className="text-left z-10">
+              <span className={`text-[9px] font-bold uppercase tracking-wider block mb-1 opacity-70 ${card.textColor}`}>
+                {idx < 5 ? `Zone 0${idx + 1}` : 'Talk'}
+              </span>
+              <h3 className={`text-sm font-bold leading-tight ${card.textColor} text-opacity-90`}>
+                {card.titleCN}
+              </h3>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      {/* 底部装饰 */}
+      <div className="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-white to-transparent pointer-events-none"></div>
+    </div>
+  );
+
+  // 视图渲染：详细卡片页 (Detail Card)
+  const renderCard = () => (
+    <div className="h-full flex flex-col relative">
+       {/* 顶部状态栏 (带返回按钮) */}
+       <div className="w-full h-14 z-20 flex justify-between items-end px-6 pb-2 border-b border-gray-100 bg-white/80 backdrop-blur-sm">
+           <button 
+             onClick={handleBackToDashboard}
+             className="flex items-center gap-1 text-gray-500 hover:text-gray-800 transition-colors"
+           >
+             <ArrowLeft size={16} />
+             <span className="text-[10px] font-bold tracking-widest">BACK</span>
+           </button>
+           <div className="flex gap-1 mb-1">
+              {cards.map((_, idx) => (
+                 <div key={idx} className={`w-1 h-1 rounded-full ${idx === currentIndex ? 'bg-gray-800' : 'bg-gray-300'}`} />
+              ))}
+           </div>
+        </div>
+
+        {/* 主内容区域 (复用之前的逻辑) */}
+        <div className="flex-1 relative overflow-y-auto no-scrollbar">
+          
+          {/* Header Section */}
+          <div className={`relative h-[38%] ${current.lightColor} transition-colors duration-700 flex flex-col items-center justify-center p-6 overflow-hidden`}>
+             <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/dust.png')]"></div>
+             <div className={`absolute top-6 px-3 py-1 rounded-full border ${current.accentColor} border-opacity-30 text-[10px] font-bold uppercase tracking-widest bg-white/40 backdrop-blur-sm text-gray-600 transition-all duration-500 ${isAnimating ? 'opacity-0 -translate-y-4' : 'opacity-100 translate-y-0'}`}>
+                {current.tag}
+             </div>
+             <div className={`relative z-10 w-32 h-32 mb-3 transition-all duration-500 delay-100 ${isAnimating ? 'opacity-0 scale-75' : 'opacity-100 scale-100'}`}>
+                {current.illustration}
+             </div>
+             <div className={`text-center z-10 transition-all duration-500 delay-200 ${isAnimating ? 'opacity-0 translate-y-4' : 'opacity-100 translate-y-0'}`}>
+                <h2 className="text-2xl font-serif font-bold text-gray-700 leading-tight mb-1 tracking-wide">{current.titleCN}</h2>
+                <p className={`text-[9px] font-sans font-bold uppercase tracking-[0.15em] ${current.textColor} opacity-60`}>{current.titleEN}</p>
+             </div>
+          </div>
+
+          {/* Action Section */}
+          <div className="relative px-6 py-8 bg-[#fafafa]">
+             <div className={`absolute top-0 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full ${current.themeColor} -mt-1.5 ring-4 ring-[#fafafa]`}></div>
+             <div className="space-y-8">
+                {current.focusPoints.map((point, idx) => (
+                   <div 
+                     key={idx} 
+                     className={`group relative pl-5 transition-all duration-500 delay-${300 + idx * 100} ${isAnimating ? 'opacity-0 translate-y-4' : 'opacity-100 translate-y-0'}`}
+                   >
+                      {/* 连接线 */}
+                      <div className={`absolute left-0 top-1 bottom-1 w-0.5 rounded-full ${point.type === 'observe' ? 'bg-gray-300' : current.themeColor}`}></div>
+                      
+                      {/* 类型标签 */}
+                      <div className="flex items-center gap-2 mb-2">
+                        {point.type === 'observe' ? (
+                          <span className="flex items-center gap-1 text-[10px] font-bold text-gray-400 uppercase tracking-wider bg-gray-100 px-2 py-0.5 rounded-md">
+                            <Eye size={10} /> 观察 FOCUS
+                          </span>
+                        ) : (
+                          <span className={`flex items-center gap-1 text-[10px] font-bold ${current.textColor} uppercase tracking-wider bg-white px-2 py-0.5 rounded-md shadow-sm`}>
+                            <MessageCircle size={10} /> 提问 ASK
+                          </span>
+                        )}
+                      </div>
+
+                      {/* 内容文本 */}
+                      <p className="text-[15px] font-medium text-gray-600 leading-relaxed group-hover:text-gray-900 transition-colors mb-3">
+                         {point.text}
+                      </p>
+
+                      {/* 新增：答案速记区 */}
+                      <div className="relative">
+                        <textarea 
+                           className="w-full h-16 bg-white border border-gray-100 rounded-xl p-3 pl-8 text-xs text-gray-600 placeholder-gray-300 resize-none focus:outline-none focus:border-gray-300 focus:ring-1 focus:ring-gray-200 focus:shadow-sm transition-all shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]"
+                           placeholder="点击此处记录回答或观察结果..."
+                        ></textarea>
+                        <PenLine className="absolute top-3 left-2.5 text-gray-300 w-3.5 h-3.5" />
+                      </div>
+                   </div>
+                ))}
+             </div>
+             <div className="h-24"></div>
+          </div>
+        </div>
+
+        {/* 底部导航栏 */}
+        <div className="absolute bottom-6 left-6 right-6 h-16 bg-white/90 backdrop-blur-md rounded-full shadow-[0_8px_20px_rgba(0,0,0,0.08)] border border-gray-100 flex items-center justify-between px-2 z-30">
+           <button onClick={handlePrev} className="w-12 h-12 rounded-full flex items-center justify-center hover:bg-gray-50 transition-colors active:scale-95">
+             <ChevronLeft size={22} className="text-gray-400" />
+           </button>
+           
+           {/* 中间回到 Dashboard 按钮 */}
+           <button onClick={handleBackToDashboard} className="w-12 h-12 rounded-full flex items-center justify-center hover:bg-gray-50 transition-colors active:scale-95">
+              <Grid size={20} className="text-gray-400" />
+           </button>
+
+           <button onClick={handleNext} className={`w-12 h-12 rounded-full flex items-center justify-center text-white shadow-md active:scale-95 transition-transform ${current.themeColor}`}>
+             <ChevronRight size={22} />
+           </button>
+        </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#f5f5f5] flex items-center justify-center p-4 font-sans overflow-hidden">
+      {/* 手机容器 */}
+      <div className="relative w-[375px] h-[760px] bg-[#fafafa] rounded-[40px] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.15)] overflow-hidden border-[8px] border-[#e0e0e0] flex flex-col">
+         {viewMode === 'dashboard' ? renderDashboard() : renderCard()}
+      </div>
+
+      <style>{`
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spin-slow-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        @keyframes bounce-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .animate-spin-slow { animation: spin-slow 12s linear infinite; }
+        .animate-spin-slow-reverse { animation: spin-slow-reverse 15s linear infinite; }
+        .animate-heartbeat { animation: heartbeat 3s ease-in-out infinite; }
+        .animate-bounce-slow { animation: bounce-slow 4s ease-in-out infinite; }
+      `}</style>
+    </div>
+  );
+};
+
+export default MobileMagazineCards;
